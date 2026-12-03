@@ -89,6 +89,7 @@
             whatsappNumber: "923354272190",
             venueName: "Markaz Faiz-ul-Islam, Taxila",
             venueMapUrl: "https://maps.google.com/?q=Markaz+Faiz+ul+Islam+Taxila",
+            countdownTarget: "2026-12-11T17:30:00+05:00",
             instagramMain: "https://www.instagram.com/jamiatwahtaxila/",
             instagramGenZ: "https://www.instagram.com/echoesofgenz_wahcantt/",
             facebookUrl: "https://www.facebook.com/JamiatWahTaxila",
@@ -225,9 +226,38 @@
                 </span>
             </h1>
 
-            <p class="text-emerald-100/90 text-base sm:text-xl max-w-2xl mx-auto mb-9 font-medium leading-relaxed">
+            <p class="text-emerald-100/90 text-base sm:text-xl max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
                 Every year, IJT Wah-Taxila organizes the Al-Furqan Tarbiyat Gah for students across Wah Cantt and Taxila — a meaningful opportunity for character building, spiritual growth, intellectual depth, and a strong mindset.
             </p>
+
+            <!-- Live Countdown Timer: 11 Dec 2026, 5:30 PM PKT -->
+            <div class="max-w-2xl mx-auto mb-9">
+                <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 mb-3">
+                    <i class="fa-regular fa-clock text-amber-400"></i>
+                    <span>Starting In • 11 December 2026 at 5:30 PM</span>
+                </div>
+                <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-xl mx-auto">
+                    <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
+                        <div id="cdDays" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Days</div>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
+                        <div id="cdHours" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Hours</div>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
+                        <div id="cdMinutes" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Minutes</div>
+                    </div>
+                    <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
+                        <div id="cdSeconds" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Seconds</div>
+                    </div>
+                </div>
+                <div id="countdownStartedBanner" class="hidden mt-3 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 font-extrabold text-sm">
+                    Al-Furqan 6.0 Tarbiyat Gah Has Started!
+                </div>
+            </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-11 text-sm sm:text-base">
                 <div class="flex items-center gap-3 glass-card px-5 py-3 rounded-2xl">
@@ -306,7 +336,7 @@
                     <i class="fa-solid fa-id-badge text-amber-600 mr-1"></i> Digital Invitation Card
                 </span>
                 <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-slate-900 mt-4">Create Your Invitation Card</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">Enter your name and optionally upload your photo to generate a digital invitation card for Al-Furqan 6.0.</p>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Enter your name and upload your photo to generate your official HD invitation card for Al-Furqan 6.0.</p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -317,7 +347,7 @@
                         </div>
                         <div>
                             <h3 class="font-extrabold text-lg text-slate-900">Customize Card</h3>
-                            <p class="text-xs text-slate-500">Name &amp; optional photo — live preview</p>
+                            <p class="text-xs text-slate-500">Name &amp; photo — instant HD preview</p>
                         </div>
                     </div>
 
@@ -326,7 +356,7 @@
                             <label for="cardName" class="block text-sm font-bold text-slate-700 mb-1.5">Your Name *</label>
                             <div class="relative">
                                 <i class="fa-solid fa-user absolute left-4 top-3.5 text-slate-400"></i>
-                                <input type="text" id="cardName" placeholder="e.g. ibrahim Ilyas" maxlength="32"
+                                <input type="text" id="cardName" placeholder="e.g. Asad Abdullah Masood" maxlength="32"
                                     class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none bg-white font-semibold transition">
                             </div>
                         </div>
@@ -364,7 +394,7 @@
 
                 <div class="lg:col-span-7 flex flex-col items-center">
                     <div class="relative p-2.5 rounded-[28px] bg-gradient-to-br from-amber-400 via-emerald-800 to-amber-500 shadow-2xl">
-                        <div class="w-full max-w-[390px] rounded-[20px] overflow-hidden bg-[#011f18]">
+                        <div class="w-full max-w-[400px] rounded-[20px] overflow-hidden bg-[#011f18]">
                             <canvas id="invitationCanvas" width="1080" height="1350" class="w-full h-auto block"></canvas>
                         </div>
                     </div>
@@ -575,6 +605,46 @@
 
     <script>
         (function initApp() {
+            // Live Countdown Timer for 11 Dec 2026, 5:30 PM PKT
+            const daysEl = document.getElementById("cdDays");
+            const hoursEl = document.getElementById("cdHours");
+            const minutesEl = document.getElementById("cdMinutes");
+            const secondsEl = document.getElementById("cdSeconds");
+            const startedBanner = document.getElementById("countdownStartedBanner");
+            const targetTimestamp = new Date(CONFIG.countdownTarget).getTime();
+
+            function pad2(num) {
+                return String(Math.max(0, num)).padStart(2, "0");
+            }
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetTimestamp - now;
+
+                if (diff <= 0) {
+                    if (daysEl) daysEl.textContent = "00";
+                    if (hoursEl) hoursEl.textContent = "00";
+                    if (minutesEl) minutesEl.textContent = "00";
+                    if (secondsEl) secondsEl.textContent = "00";
+                    if (startedBanner) startedBanner.classList.remove("hidden");
+                    return;
+                }
+
+                const totalSeconds = Math.floor(diff / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                if (daysEl) daysEl.textContent = pad2(days);
+                if (hoursEl) hoursEl.textContent = pad2(hours);
+                if (minutesEl) minutesEl.textContent = pad2(minutes);
+                if (secondsEl) secondsEl.textContent = pad2(seconds);
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
             const venueDisplay = document.getElementById("venueDisplay");
             const venueMapBtn = document.getElementById("venueMapBtn");
             if (venueDisplay) venueDisplay.textContent = CONFIG.venueName;
@@ -648,6 +718,10 @@
             furqanImg.src = "./alfurqan-logo.png";
             furqanImg.onload = () => drawCard();
 
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => drawCard());
+            }
+
             function drawRoundedRect(context, x, y, w, h, r) {
                 context.beginPath();
                 context.moveTo(x + r, y);
@@ -656,6 +730,53 @@
                 context.arcTo(x, y + h, x, y, r);
                 context.arcTo(x, y, x + w, y, r);
                 context.closePath();
+            }
+
+            function getTrimmedBounds(img) {
+                try {
+                    const temp = document.createElement("canvas");
+                    temp.width = img.naturalWidth;
+                    temp.height = img.naturalHeight;
+                    const tctx = temp.getContext("2d");
+                    tctx.drawImage(img, 0, 0);
+                    const data = tctx.getImageData(0, 0, temp.width, temp.height).data;
+                    let minX = temp.width, minY = temp.height, maxX = 0, maxY = 0;
+                    let found = false;
+                    for (let y = 0; y < temp.height; y++) {
+                        for (let x = 0; x < temp.width; x++) {
+                            const alpha = data[(y * temp.width + x) * 4 + 3];
+                            if (alpha > 15) {
+                                found = true;
+                                if (x < minX) minX = x;
+                                if (x > maxX) maxX = x;
+                                if (y < minY) minY = y;
+                                if (y > maxY) maxY = y;
+                            }
+                        }
+                    }
+                    if (!found) return { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
+                    return {
+                        sx: minX,
+                        sy: minY,
+                        sw: Math.max(1, maxX - minX + 1),
+                        sh: Math.max(1, maxY - minY + 1)
+                    };
+                } catch (err) {
+                    return { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight };
+                }
+            }
+
+            function drawContainedLogo(img, boxX, boxY, boxW, boxH, padding) {
+                if (!img || !img.complete || img.naturalWidth === 0) return;
+                const { sx, sy, sw, sh } = getTrimmedBounds(img);
+                const availW = boxW - padding * 2;
+                const availH = boxH - padding * 2;
+                const scale = Math.min(availW / sw, availH / sh);
+                const dw = sw * scale;
+                const dh = sh * scale;
+                const dx = boxX + (boxW - dw) / 2;
+                const dy = boxY + (boxH - dh) / 2;
+                ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
             }
 
             function drawCard() {
@@ -670,94 +791,141 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, w, h);
 
+                ctx.strokeStyle = "rgba(251, 191, 36, 0.04)";
+                ctx.lineWidth = 1;
+                for (let gx = 48; gx < w - 48; gx += 48) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, 48);
+                    ctx.lineTo(gx, h - 48);
+                    ctx.stroke();
+                }
+                for (let gy = 48; gy < h - 48; gy += 48) {
+                    ctx.beginPath();
+                    ctx.moveTo(48, gy);
+                    ctx.lineTo(w - 48, gy);
+                    ctx.stroke();
+                }
+
                 const outerGold = ctx.createLinearGradient(0, 0, w, h);
                 outerGold.addColorStop(0, "#f59e0b");
                 outerGold.addColorStop(0.5, "#fde047");
                 outerGold.addColorStop(1, "#d97706");
                 ctx.strokeStyle = outerGold;
-                ctx.lineWidth = 8;
-                drawRoundedRect(ctx, 26, 26, w - 52, h - 52, 24);
+                ctx.lineWidth = 9;
+                drawRoundedRect(ctx, 24, 24, w - 48, h - 48, 22);
                 ctx.stroke();
 
                 ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
                 ctx.lineWidth = 3;
-                drawRoundedRect(ctx, 48, 48, w - 96, h - 96, 18);
+                drawRoundedRect(ctx, 46, 46, w - 92, h - 92, 16);
                 ctx.stroke();
 
-                ctx.fillStyle = "rgba(1, 31, 24, 0.55)";
+                ctx.fillStyle = "rgba(1, 31, 24, 0.62)";
                 ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
                 ctx.lineWidth = 2;
-                drawRoundedRect(ctx, 76, 74, w - 152, 118, 22);
+                drawRoundedRect(ctx, 74, 72, w - 148, 118, 22);
                 ctx.fill();
                 ctx.stroke();
 
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "700 29px 'Amiri', serif";
+                ctx.font = "700 31px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 126);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 125);
 
                 ctx.fillStyle = "#d1fae5";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 168);
+                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 167);
 
-                ctx.fillStyle = "rgba(1, 31, 24, 0.55)";
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+                const logoBarX = 126;
+                const logoBarY = 212;
+                const logoBarW = w - 252;
+                const logoBarH = 128;
+
+                ctx.fillStyle = "rgba(1, 31, 24, 0.65)";
+                ctx.strokeStyle = "rgba(251, 191, 36, 0.42)";
                 ctx.lineWidth = 2;
-                drawRoundedRect(ctx, 130, 212, w - 260, 118, 28);
+                drawRoundedRect(ctx, logoBarX, logoBarY, logoBarW, logoBarH, 28);
+                ctx.fill();
+                ctx.stroke();
+
+                const leftBoxX = logoBarX + 22;
+                const leftBoxY = logoBarY + 14;
+                const leftBoxW = 240;
+                const leftBoxH = 100;
+                ctx.fillStyle = "#011f18";
+                ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+                ctx.lineWidth = 2;
+                drawRoundedRect(ctx, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 20);
                 ctx.fill();
                 ctx.stroke();
 
                 if (ijtImg.complete && ijtImg.naturalWidth > 0) {
-                    ctx.drawImage(ijtImg, 210, 226, 92, 92);
+                    drawContainedLogo(ijtImg, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 10);
                 } else if (furqanImg.complete && furqanImg.naturalWidth > 0) {
-                    ctx.drawImage(furqanImg, 200, 232, 112, 78);
+                    drawContainedLogo(furqanImg, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 10);
                 }
 
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
-                ctx.lineWidth = 2;
+                const divX = leftBoxX + leftBoxW + 30;
+                const divGrad = ctx.createLinearGradient(0, logoBarY + 20, 0, logoBarY + logoBarH - 20);
+                divGrad.addColorStop(0, "rgba(251, 191, 36, 0)");
+                divGrad.addColorStop(0.5, "rgba(251, 191, 36, 0.8)");
+                divGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
+                ctx.strokeStyle = divGrad;
+                ctx.lineWidth = 2.5;
                 ctx.beginPath();
-                ctx.moveTo(w / 2, 230);
-                ctx.lineTo(w / 2, 312);
+                ctx.moveTo(divX, logoBarY + 20);
+                ctx.lineTo(divX, logoBarY + logoBarH - 20);
                 ctx.stroke();
 
-                const activeFurqan = (furqanImg.complete && furqanImg.naturalWidth > 0)
+                const rightBoxX = divX + 30;
+                const rightBoxY = logoBarY + 14;
+                const rightBoxW = logoBarX + logoBarW - 22 - rightBoxX;
+                const rightBoxH = 100;
+                ctx.fillStyle = "#011f18";
+                ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+                ctx.lineWidth = 2;
+                drawRoundedRect(ctx, rightBoxX, rightBoxY, rightBoxW, rightBoxH, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                const activeRightLogo = (furqanImg.complete && furqanImg.naturalWidth > 0)
                     ? furqanImg
                     : ((ijtImg.complete && ijtImg.naturalWidth > 0) ? ijtImg : null);
-                if (activeFurqan) {
-                    ctx.drawImage(activeFurqan, w / 2 + 125, 226, 150, 90);
+                if (activeRightLogo) {
+                    drawContainedLogo(activeRightLogo, rightBoxX, rightBoxY, rightBoxW, rightBoxH, 10);
                 }
 
-                const titleGrad = ctx.createLinearGradient(0, 355, 0, 425);
+                const titleGrad = ctx.createLinearGradient(0, 365, 0, 435);
                 titleGrad.addColorStop(0, "#fde047");
                 titleGrad.addColorStop(0.55, "#f59e0b");
                 titleGrad.addColorStop(1, "#d97706");
                 ctx.fillStyle = titleGrad;
-                ctx.font = "900 76px 'Cinzel', serif";
-                ctx.fillText("AL-FURQAN 6.0", w / 2, 412);
+                ctx.font = "900 78px 'Cinzel', serif";
+                ctx.fillText("AL-FURQAN 6.0", w / 2, 422);
 
                 ctx.fillStyle = "#ffffff";
                 ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ANNUAL TARBIYAT GAH", w / 2, 462);
+                ctx.fillText("ANNUAL TARBIYAT GAH", w / 2, 470);
 
-                ctx.fillStyle = "rgba(1, 31, 24, 0.45)";
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.78)";
+                ctx.fillStyle = "rgba(1, 31, 24, 0.52)";
+                ctx.strokeStyle = "rgba(251, 191, 36, 0.82)";
                 ctx.lineWidth = 3;
-                drawRoundedRect(ctx, 110, 492, w - 220, 520, 30);
+                drawRoundedRect(ctx, 106, 500, w - 212, 520, 30);
                 ctx.fill();
                 ctx.stroke();
 
-                const frameW = 360;
-                const frameH = 265;
+                const frameW = 365;
+                const frameH = 290;
                 const frameX = (w - frameW) / 2;
-                const frameY = 524;
+                const frameY = 528;
 
-                ctx.fillStyle = "#064e3b";
-                drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 22);
+                ctx.fillStyle = "#053b2d";
+                drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 24);
                 ctx.fill();
 
                 if (uploadedImg) {
                     ctx.save();
-                    drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 22);
+                    drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 24);
                     ctx.clip();
 
                     const scale = Math.max(frameW / uploadedImg.width, frameH / uploadedImg.height);
@@ -766,48 +934,70 @@
                     ctx.drawImage(uploadedImg, frameX + (frameW - dw) / 2, frameY + (frameH - dh) / 2, dw, dh);
                     ctx.restore();
                 } else {
+                    const cx = w / 2;
+                    const cy = frameY + frameH / 2 - 14;
+                    ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#fbbf24";
+                    ctx.beginPath();
+                    ctx.arc(cx, cy - 14, 18, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(cx, cy + 32, 30, Math.PI, 0, false);
+                    ctx.fill();
+
                     ctx.fillStyle = "#a7f3d0";
-                    ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
-                    ctx.fillText("Upload Photo (Optional)", w / 2, frameY + frameH / 2 + 8);
+                    ctx.font = "700 21px 'Plus Jakarta Sans', sans-serif";
+                    ctx.fillText("Your Photo Here", cx, frameY + frameH - 30);
                 }
 
                 ctx.strokeStyle = "#fbbf24";
-                ctx.lineWidth = 3;
-                drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 22);
+                ctx.lineWidth = 3.5;
+                drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 24);
                 ctx.stroke();
 
-                const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "ibrahim Ilyas";
+                const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Asad Abdullah Masood";
+                let nameFontSize = 54;
+                ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
+                while (ctx.measureText(guestName).width > (w - 260) && nameFontSize > 34) {
+                    nameFontSize -= 2;
+                    ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
+                }
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "800 54px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(guestName, w / 2, 855);
+                ctx.fillText(guestName, w / 2, 878);
 
                 ctx.fillStyle = "#fbbf24";
                 ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, 905);
+                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, 926);
 
                 ctx.fillStyle = "#e2e8f0";
-                ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, 955);
+                ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, 974);
 
-                const pillGrad = ctx.createLinearGradient(110, 1042, w - 110, 1118);
+                const pillGrad = ctx.createLinearGradient(106, 1048, w - 106, 1124);
                 pillGrad.addColorStop(0, "#d97706");
                 pillGrad.addColorStop(0.5, "#fbbf24");
                 pillGrad.addColorStop(1, "#d97706");
                 ctx.fillStyle = pillGrad;
-                drawRoundedRect(ctx, 110, 1042, w - 220, 76, 38);
+                drawRoundedRect(ctx, 106, 1048, w - 212, 76, 38);
                 ctx.fill();
 
                 ctx.fillStyle = "#011f18";
                 ctx.font = "900 25px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`11–13 DEC 2026 • ${CONFIG.venueName.toUpperCase()}`, w / 2, 1089);
+                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, 1095);
 
                 ctx.fillStyle = "#ffffff";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, 1172);
+                ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, 1178);
 
                 ctx.fillStyle = "#d1fae5";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Bonfire & Much More Activities | IJT Wah-Taxila", w / 2, 1214);
+                ctx.fillText("Bonfire & Much More Activities | IJT Wah-Taxila", w / 2, 1220);
             }
 
             if (nameInput) {
