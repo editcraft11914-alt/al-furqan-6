@@ -23,9 +23,9 @@
                     },
                     colors: {
                         emerald: {
-                            850: '#054434',
-                            900: '#033528',
-                            950: '#011f18',
+                            850: '#064e3b',
+                            900: '#04382b',
+                            950: '#02221a',
                         }
                     }
                 }
@@ -35,36 +35,35 @@
 
     <style>
         body {
-            background-color: #f8fafc;
+            background-color: #f4fbf8;
         }
         .hero-bg {
-            background-color: #011f18;
+            background-color: #02221a;
             background-image:
-                radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.22) 0%, transparent 60%),
-                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.2) 0%, transparent 50%),
-                linear-gradient(rgba(251, 191, 36, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+                radial-gradient(circle at 12% 14%, rgba(34, 197, 94, 0.34) 0%, transparent 42%),
+                radial-gradient(circle at 50% 22%, rgba(110, 231, 183, 0.14) 0%, transparent 58%),
+                radial-gradient(circle at 86% 78%, rgba(16, 185, 129, 0.24) 0%, transparent 48%),
+                linear-gradient(155deg, #02221a 0%, #05382b 52%, #021c15 100%);
         }
-        .gold-text {
-            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #d97706 75%, #fde047 100%);
+        .theme-title-text {
+            background: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 48%, #6ee7b7 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(251, 191, 36, 0.25);
+            border: 1px solid rgba(167, 243, 208, 0.24);
         }
-        .btn-gold {
-            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+        .btn-mint {
+            background: linear-gradient(135deg, #6ee7b7 0%, #10b981 100%);
             transition: all 0.3s ease;
         }
-        .btn-gold:hover {
+        .btn-mint:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.45);
+            box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.45);
         }
         @keyframes pulse-ring {
             0% { transform: scale(0.95); opacity: 0.7; }
@@ -82,7 +81,7 @@
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-amber-400 selection:text-emerald-950">
+<body class="text-slate-800 antialiased selection:bg-emerald-300 selection:text-emerald-950">
 
     <script>
         const CONFIG = {
@@ -162,50 +161,50 @@
     </script>
 
     <!-- Navbar -->
-    <nav class="sticky top-0 z-40 bg-emerald-950/90 backdrop-blur-lg border-b border-amber-500/20 text-white">
+    <nav class="sticky top-0 z-40 bg-emerald-950/90 backdrop-blur-lg border-b border-emerald-300/20 text-white">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group">
-                <div class="h-11 w-24 px-1.5 py-1 rounded-xl bg-[#011f18] border border-amber-400/35 group-hover:border-amber-400 transition flex items-center justify-center overflow-hidden">
+                <div class="h-11 w-24 px-1.5 py-1 rounded-xl bg-[#02221a] border border-emerald-300/35 group-hover:border-emerald-300 transition flex items-center justify-center overflow-hidden">
                     <img src="./alfurqan-logo.png" alt="Al-Furqan 6.0" class="w-full h-full object-contain scale-[1.85] translate-y-1" onerror="this.style.display='none'">
                 </div>
                 <div>
-                    <span class="font-serif font-extrabold text-lg tracking-wider gold-text block leading-none">AL-FURQAN 6.0</span>
+                    <span class="font-serif font-extrabold text-lg tracking-wider theme-title-text block leading-none">AL-FURQAN 6.0</span>
                     <span class="text-[11px] text-emerald-300 tracking-widest uppercase font-semibold">IJT Wah-Taxila</span>
                 </div>
             </a>
             <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-emerald-100/90">
-                <a href="#opportunity" class="hover:text-amber-400 transition">Opportunity</a>
-                <a href="#card-generator" class="hover:text-amber-400 transition">Invitation Card</a>
-                <a href="#register" class="hover:text-amber-400 transition">Registration</a>
-                <a href="#schedule" class="hover:text-amber-400 transition">Overview</a>
-                <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+                <a href="#opportunity" class="hover:text-emerald-300 transition">Opportunity</a>
+                <a href="#card-generator" class="hover:text-emerald-300 transition">Invitation Card</a>
+                <a href="#register" class="hover:text-emerald-300 transition">Registration</a>
+                <a href="#schedule" class="hover:text-emerald-300 transition">Overview</a>
+                <a href="#contact" class="hover:text-emerald-300 transition">Contact</a>
             </div>
-            <a href="#register" class="btn-gold text-emerald-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg">
+            <a href="#register" class="btn-mint text-emerald-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg">
                 Register Now
             </a>
         </div>
     </nav>
 
     <!-- Hero -->
-    <header class="hero-bg text-white relative overflow-hidden pt-10 pb-24 lg:pt-14 lg:pb-32 border-b-4 border-amber-500">
+    <header class="hero-bg text-white relative overflow-hidden pt-10 pb-24 lg:pt-14 lg:pb-32 border-b-4 border-emerald-400/50">
         <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
 
             <div class="max-w-3xl mx-auto px-5 py-3.5 rounded-2xl glass-card shadow-lg mb-7">
-                <p class="text-amber-200 font-bold text-lg sm:text-2xl leading-relaxed">
+                <p class="text-emerald-100 font-bold text-lg sm:text-2xl leading-relaxed" style="font-family: 'Amiri', serif;">
                     وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ
                 </p>
                 <span class="block text-xs text-emerald-200 font-semibold tracking-wider mt-1">(Surah Fussilat 41:33)</span>
             </div>
 
             <!-- Logo Frame -->
-            <div class="inline-flex items-center justify-center gap-3.5 sm:gap-5 px-4 sm:px-5 py-3 rounded-3xl bg-[#011f18]/90 border border-amber-400/35 shadow-2xl mb-8 max-w-full">
-                <div class="w-28 h-20 sm:w-32 sm:h-24 p-2 rounded-2xl border border-amber-400/50 bg-[#011f18] flex items-center justify-center overflow-hidden shrink-0">
+            <div class="inline-flex items-center justify-center gap-3.5 sm:gap-5 px-4 sm:px-5 py-3 rounded-3xl bg-[#02221a]/85 border border-emerald-300/30 shadow-2xl mb-8 max-w-full">
+                <div class="w-28 h-20 sm:w-32 sm:h-24 p-2 rounded-2xl border border-emerald-300/40 bg-[#02221a] flex items-center justify-center overflow-hidden shrink-0">
                     <img src="./ijt-logo.png" alt="Islami Jamiat-e-Talaba"
                         class="w-full h-full object-contain scale-105"
                         onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./alfurqan-logo.png';this.className='w-full h-full object-contain scale-[1.85] translate-y-1';}">
                 </div>
-                <div class="h-12 sm:h-14 w-[1.5px] bg-gradient-to-b from-transparent via-amber-400/70 to-transparent shrink-0"></div>
-                <div class="w-44 h-20 sm:w-56 sm:h-24 p-1.5 rounded-2xl border border-amber-400/50 bg-[#011f18] flex items-center justify-center overflow-hidden shrink-0">
+                <div class="h-12 sm:h-14 w-[1.5px] bg-gradient-to-b from-transparent via-emerald-300/70 to-transparent shrink-0"></div>
+                <div class="w-44 h-20 sm:w-56 sm:h-24 p-1.5 rounded-2xl border border-emerald-300/40 bg-[#02221a] flex items-center justify-center overflow-hidden shrink-0">
                     <img src="./alfurqan-logo.png" alt="Al-Furqan 6.0 Logo"
                         class="w-full h-full object-contain scale-[2.05] translate-y-1.5"
                         onerror="this.style.display='none'">
@@ -213,14 +212,14 @@
             </div>
 
             <div class="block mb-4">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
-                    <i class="fa-solid fa-sparkles text-amber-400"></i>
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/35 text-emerald-200 text-xs sm:text-sm font-bold tracking-wide">
+                    <i class="fa-solid fa-sparkles text-emerald-300"></i>
                     ANNUAL TARBIYAT GAH BY IJT WAH-TAXILA
                 </span>
             </div>
 
             <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-4">
-                <span class="gold-text">AL-FURQAN 6.0</span>
+                <span class="theme-title-text">AL-FURQAN 6.0</span>
                 <span class="block text-2xl sm:text-4xl font-sans font-extrabold text-white mt-2">
                     For Students of Wah Cantt &amp; Taxila
                 </span>
@@ -232,50 +231,50 @@
 
             <!-- Live Countdown Timer: 11 Dec 2026, 5:30 PM PKT -->
             <div class="max-w-2xl mx-auto mb-9">
-                <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 mb-3">
-                    <i class="fa-regular fa-clock text-amber-400"></i>
+                <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-200 mb-3">
+                    <i class="fa-regular fa-clock text-emerald-300"></i>
                     <span>Starting In • 11 December 2026 at 5:30 PM</span>
                 </div>
                 <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-xl mx-auto">
                     <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
-                        <div id="cdDays" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div id="cdDays" class="font-serif text-2xl sm:text-4xl font-black theme-title-text leading-none">00</div>
                         <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Days</div>
                     </div>
                     <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
-                        <div id="cdHours" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div id="cdHours" class="font-serif text-2xl sm:text-4xl font-black theme-title-text leading-none">00</div>
                         <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Hours</div>
                     </div>
                     <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
-                        <div id="cdMinutes" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div id="cdMinutes" class="font-serif text-2xl sm:text-4xl font-black theme-title-text leading-none">00</div>
                         <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Minutes</div>
                     </div>
                     <div class="glass-card rounded-2xl py-3.5 px-2 sm:py-4 sm:px-3 shadow-lg">
-                        <div id="cdSeconds" class="font-serif text-2xl sm:text-4xl font-black gold-text leading-none">00</div>
+                        <div id="cdSeconds" class="font-serif text-2xl sm:text-4xl font-black theme-title-text leading-none">00</div>
                         <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-emerald-200 mt-1.5">Seconds</div>
                     </div>
                 </div>
-                <div id="countdownStartedBanner" class="hidden mt-3 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 font-extrabold text-sm">
+                <div id="countdownStartedBanner" class="hidden mt-3 px-4 py-2 rounded-xl bg-emerald-400/20 border border-emerald-300/50 text-emerald-100 font-extrabold text-sm">
                     Al-Furqan 6.0 Tarbiyat Gah Has Started!
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-11 text-sm sm:text-base">
                 <div class="flex items-center gap-3 glass-card px-5 py-3 rounded-2xl">
-                    <i class="fa-regular fa-calendar-check text-amber-400 text-xl"></i>
+                    <i class="fa-regular fa-calendar-check text-emerald-300 text-xl"></i>
                     <span class="font-bold tracking-wide">11, 12 &amp; 13 December 2026</span>
                 </div>
                 <div class="flex items-center gap-3 glass-card px-5 py-3 rounded-2xl">
-                    <i class="fa-solid fa-location-dot text-amber-400 text-xl"></i>
+                    <i class="fa-solid fa-location-dot text-emerald-300 text-xl"></i>
                     <span class="font-bold tracking-wide">Markaz Faiz-ul-Islam, Taxila</span>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#card-generator" class="w-full sm:w-auto px-8 py-4 rounded-2xl btn-gold text-emerald-950 font-extrabold text-base shadow-xl flex items-center justify-center gap-2.5">
+                <a href="#card-generator" class="w-full sm:w-auto px-8 py-4 rounded-2xl btn-mint text-emerald-950 font-extrabold text-base shadow-xl flex items-center justify-center gap-2.5">
                     <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
                     <span>Create Your Invitation Card</span>
                 </a>
-                <a href="#register" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-500/50 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2.5">
+                <a href="#register" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-400/40 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2.5">
                     <i class="fa-brands fa-whatsapp text-xl text-green-400"></i>
                     <span>Register via WhatsApp</span>
                 </a>
@@ -294,7 +293,7 @@
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center text-xl mb-4">
+                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-emerald-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-user-shield"></i>
                     </div>
                     <h3 class="font-extrabold text-lg text-slate-900 mb-2">Character Building</h3>
@@ -302,7 +301,7 @@
                 </div>
 
                 <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center text-xl mb-4">
+                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-emerald-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-seedling"></i>
                     </div>
                     <h3 class="font-extrabold text-lg text-slate-900 mb-2">Spiritual Growth</h3>
@@ -310,7 +309,7 @@
                 </div>
 
                 <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center text-xl mb-4">
+                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-emerald-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-brain"></i>
                     </div>
                     <h3 class="font-extrabold text-lg text-slate-900 mb-2">Intellectual Depth</h3>
@@ -318,7 +317,7 @@
                 </div>
 
                 <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
-                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center text-xl mb-4">
+                    <div class="h-12 w-12 rounded-2xl bg-emerald-900 text-emerald-300 flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-compass"></i>
                     </div>
                     <h3 class="font-extrabold text-lg text-slate-900 mb-2">Purposeful Mindset</h3>
@@ -332,22 +331,22 @@
     <section id="card-generator" class="py-20 sm:py-28 bg-white relative">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-emerald-900 font-extrabold text-xs uppercase tracking-widest bg-amber-100 border border-amber-300 px-3.5 py-1.5 rounded-full">
-                    <i class="fa-solid fa-id-badge text-amber-600 mr-1"></i> Digital Invitation Card
+                <span class="text-emerald-950 font-extrabold text-xs uppercase tracking-widest bg-emerald-100 border border-emerald-300 px-3.5 py-1.5 rounded-full">
+                    <i class="fa-solid fa-id-badge text-emerald-700 mr-1"></i> Digital Invitation Card
                 </span>
                 <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-slate-900 mt-4">Create Your Invitation Card</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">Enter your name and upload your photo to generate your official HD invitation card for Al-Furqan 6.0.</p>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Enter your name and optionally upload a borderless photo to generate your HD invitation card for Al-Furqan 6.0.</p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 <div class="lg:col-span-5 bg-slate-50 p-7 sm:p-9 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50">
                     <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-200">
-                        <div class="h-10 w-10 rounded-xl bg-emerald-900 text-amber-400 flex items-center justify-center">
+                        <div class="h-10 w-10 rounded-xl bg-emerald-900 text-emerald-300 flex items-center justify-center">
                             <i class="fa-solid fa-pen-nib"></i>
                         </div>
                         <div>
                             <h3 class="font-extrabold text-lg text-slate-900">Customize Card</h3>
-                            <p class="text-xs text-slate-500">Name &amp; photo — instant HD preview</p>
+                            <p class="text-xs text-slate-500">Name &amp; borderless photo — instant HD preview</p>
                         </div>
                     </div>
 
@@ -356,13 +355,13 @@
                             <label for="cardName" class="block text-sm font-bold text-slate-700 mb-1.5">Your Name *</label>
                             <div class="relative">
                                 <i class="fa-solid fa-user absolute left-4 top-3.5 text-slate-400"></i>
-                                <input type="text" id="cardName" placeholder="e.g. ibrahim ilyas" maxlength="32"
+                                <input type="text" id="cardName" placeholder="Name" maxlength="32"
                                     class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none bg-white font-semibold transition">
                             </div>
                         </div>
 
                         <div>
-                            <label for="cardPhoto" class="block text-sm font-bold text-slate-700 mb-1.5">Upload Your Photo (Optional)</label>
+                            <label for="cardPhoto" class="block text-sm font-bold text-slate-700 mb-1.5">Upload Your Photo (Borderless, Optional)</label>
                             <div class="flex items-center gap-3">
                                 <label for="cardPhoto" class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-emerald-700/50 bg-emerald-50/50 hover:bg-emerald-50 text-emerald-950 font-bold text-sm cursor-pointer transition">
                                     <i class="fa-solid fa-camera text-emerald-700"></i>
@@ -380,7 +379,7 @@
                     <div class="mt-8 space-y-3.5">
                         <button id="downloadCardBtn" type="button"
                             class="w-full py-4 px-6 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-white font-extrabold text-base shadow-lg shadow-emerald-950/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
-                            <i class="fa-solid fa-cloud-arrow-down text-amber-400 text-lg"></i>
+                            <i class="fa-solid fa-cloud-arrow-down text-emerald-300 text-lg"></i>
                             <span>Download HD Card (PNG)</span>
                         </button>
 
@@ -393,8 +392,8 @@
                 </div>
 
                 <div class="lg:col-span-7 flex flex-col items-center">
-                    <div class="relative p-2.5 rounded-[28px] bg-gradient-to-br from-amber-400 via-emerald-800 to-amber-500 shadow-2xl">
-                        <div class="w-full max-w-[400px] rounded-[20px] overflow-hidden bg-[#011f18]">
+                    <div class="relative p-2 rounded-[28px] bg-gradient-to-br from-emerald-300 via-emerald-700 to-teal-400 shadow-2xl">
+                        <div class="w-full max-w-[400px] rounded-[20px] overflow-hidden bg-[#02221a]">
                             <canvas id="invitationCanvas" width="1080" height="1350" class="w-full h-auto block"></canvas>
                         </div>
                     </div>
@@ -410,14 +409,14 @@
     <section id="register" class="py-20 sm:py-28 hero-bg text-white relative">
         <div class="max-w-3xl mx-auto px-4">
             <div class="text-center mb-11">
-                <span class="text-amber-300 font-bold text-xs uppercase tracking-widest bg-amber-500/15 border border-amber-400/30 px-4 py-1.5 rounded-full">
+                <span class="text-emerald-200 font-bold text-xs uppercase tracking-widest bg-emerald-400/15 border border-emerald-300/30 px-4 py-1.5 rounded-full">
                     Avail This Opportunity
                 </span>
                 <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mt-4">Quick Registration</h2>
                 <p class="text-emerald-100/80 mt-2.5 text-sm sm:text-base">Submit your details to open a ready-to-send WhatsApp registration message with our team.</p>
             </div>
 
-            <form id="registrationForm" class="bg-white text-slate-800 p-7 sm:p-11 rounded-3xl shadow-2xl border-t-4 border-amber-500 space-y-6">
+            <form id="registrationForm" class="bg-white text-slate-800 p-7 sm:p-11 rounded-3xl shadow-2xl border-t-4 border-emerald-500 space-y-6">
                 <div class="grid sm:grid-cols-2 gap-6">
                     <div>
                         <label for="regName" class="block text-sm font-bold text-slate-700 mb-1.5">Full Name *</label>
@@ -463,7 +462,7 @@
             </div>
 
             <div class="flex flex-wrap justify-center gap-3 mb-8" id="scheduleTabs">
-                <button type="button" data-day="day1" class="tab-btn active px-6 py-3 rounded-2xl font-extrabold text-sm sm:text-base transition bg-emerald-950 text-amber-400 shadow-lg cursor-pointer">
+                <button type="button" data-day="day1" class="tab-btn active px-6 py-3 rounded-2xl font-extrabold text-sm sm:text-base transition bg-emerald-950 text-emerald-300 shadow-lg cursor-pointer">
                     Day 1 • 11 December
                 </button>
                 <button type="button" data-day="day2" class="tab-btn px-6 py-3 rounded-2xl font-bold text-sm sm:text-base transition bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 cursor-pointer">
@@ -478,7 +477,7 @@
                 <div id="day1" class="schedule-panel space-y-4">
                     <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                         <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950">11 December 2026 — Opening &amp; Connection</h3>
-                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Day 1</span>
+                        <span class="text-xs font-bold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">Day 1</span>
                     </div>
                     <div class="divide-y divide-slate-100 text-sm text-slate-600">
                         <div class="py-3.5"><strong class="text-slate-900">Arrival &amp; Welcome:</strong> Welcoming students from across Wah Cantt and Taxila at Markaz Faiz-ul-Islam.</div>
@@ -490,7 +489,7 @@
                 <div id="day2" class="schedule-panel hidden space-y-4">
                     <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                         <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950">12 December 2026 — Growth, Debate, Nasheed &amp; Bonfire</h3>
-                        <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Day 2</span>
+                        <span class="text-xs font-bold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">Day 2</span>
                     </div>
                     <div class="divide-y divide-slate-100 text-sm text-slate-600">
                         <div class="py-3.5"><strong class="text-slate-900">Dars-e-Quran &amp; Study Circles:</strong> Morning reflection, reading circles, and intellectual dialogue.</div>
@@ -502,7 +501,7 @@
                 <div id="day3" class="schedule-panel hidden space-y-4">
                     <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                         <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950">13 December 2026 — Mindset &amp; Closing</h3>
-                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Day 3</span>
+                        <span class="text-xs font-bold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">Day 3</span>
                     </div>
                     <div class="divide-y divide-slate-100 text-sm text-slate-600">
                         <div class="py-3.5"><strong class="text-slate-900">Morning Dars-e-Quran &amp; Study Circle:</strong> Consolidating key takeaways on character, purpose, and personal growth.</div>
@@ -512,21 +511,21 @@
             </div>
 
             <!-- Venue -->
-            <div class="hero-bg text-white p-7 sm:p-9 rounded-3xl shadow-xl border border-amber-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="hero-bg text-white p-7 sm:p-9 rounded-3xl shadow-xl border border-emerald-400/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="flex items-start sm:items-center gap-4">
-                    <div class="h-14 w-14 rounded-2xl btn-gold text-emerald-950 flex items-center justify-center text-2xl shadow-md shrink-0">
+                    <div class="h-14 w-14 rounded-2xl btn-mint text-emerald-950 flex items-center justify-center text-2xl shadow-md shrink-0">
                         <i class="fa-solid fa-map-location-dot"></i>
                     </div>
                     <div>
                         <span class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Venue • Wah Cantt - Taxila</span>
-                        <h3 id="venueDisplay" class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5"></h3>
+                        <h3 id="venueDisplay" class="text-xl sm:text-2xl font-extrabold text-emerald-200 mt-0.5"></h3>
                         <p class="text-sm text-emerald-100/85 mt-1">
                             Open Google Maps for location and directions.
                         </p>
                     </div>
                 </div>
                 <a id="venueMapBtn" href="#" target="_blank" rel="noopener noreferrer"
-                    class="w-full md:w-auto px-7 py-4 rounded-xl btn-gold text-emerald-950 font-extrabold text-center flex items-center justify-center gap-2.5 shadow-lg shrink-0">
+                    class="w-full md:w-auto px-7 py-4 rounded-xl btn-mint text-emerald-950 font-extrabold text-center flex items-center justify-center gap-2.5 shadow-lg shrink-0">
                     <i class="fa-solid fa-diamond-turn-right text-lg"></i>
                     <span>Open in Google Maps</span>
                 </a>
@@ -561,17 +560,17 @@
 
                     <div class="grid sm:grid-cols-3 gap-3">
                         <a href="https://www.instagram.com/jamiatwahtaxila/" target="_blank" rel="noopener noreferrer"
-                            class="p-4 rounded-2xl border border-slate-200 hover:border-amber-400 text-center transition">
+                            class="p-4 rounded-2xl border border-slate-200 hover:border-emerald-400 text-center transition">
                             <i class="fa-brands fa-instagram text-2xl text-pink-600 mb-1.5"></i>
                             <div class="text-xs font-extrabold text-slate-800">IG Wah-Taxila</div>
                         </a>
                         <a href="https://www.instagram.com/echoesofgenz_wahcantt/" target="_blank" rel="noopener noreferrer"
-                            class="p-4 rounded-2xl border border-slate-200 hover:border-amber-400 text-center transition">
-                            <i class="fa-brands fa-instagram text-2xl text-amber-600 mb-1.5"></i>
+                            class="p-4 rounded-2xl border border-slate-200 hover:border-emerald-400 text-center transition">
+                            <i class="fa-brands fa-instagram text-2xl text-emerald-600 mb-1.5"></i>
                             <div class="text-xs font-extrabold text-slate-800">IG Echoes of GenZ</div>
                         </a>
                         <a href="https://www.facebook.com/JamiatWahTaxila" target="_blank" rel="noopener noreferrer"
-                            class="p-4 rounded-2xl border border-slate-200 hover:border-amber-400 text-center transition">
+                            class="p-4 rounded-2xl border border-slate-200 hover:border-emerald-400 text-center transition">
                             <i class="fa-brands fa-facebook text-2xl text-blue-600 mb-1.5"></i>
                             <div class="text-xs font-extrabold text-slate-800">Facebook</div>
                         </a>
@@ -590,7 +589,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-emerald-950 text-emerald-200/80 py-8 px-4 text-center text-xs sm:text-sm border-t border-amber-500/20">
+    <footer class="bg-emerald-950 text-emerald-200/80 py-8 px-4 text-center text-xs sm:text-sm border-t border-emerald-400/20">
         <div class="max-w-5xl mx-auto">
             <p class="font-bold text-white">Al-Furqan 6.0 — Annual Tarbiyat Gah • IJT Wah-Taxila</p>
             <p class="mt-1">11, 12 &amp; 13 December 2026 • Markaz Faiz-ul-Islam, Taxila</p>
@@ -605,6 +604,7 @@
 
     <script>
         (function initApp() {
+            // Live Countdown Timer for 11 Dec 2026, 5:30 PM PKT
             const daysEl = document.getElementById("cdDays");
             const hoursEl = document.getElementById("cdHours");
             const minutesEl = document.getElementById("cdMinutes");
@@ -674,7 +674,7 @@
                     text: window.location.href,
                     width: 148,
                     height: 148,
-                    colorDark: "#011f18",
+                    colorDark: "#02221a",
                     colorLight: "#ffffff",
                     correctLevel: QRCode.CorrectLevel.M
                 });
@@ -686,10 +686,10 @@
                 btn.addEventListener("click", () => {
                     const targetId = btn.getAttribute("data-day");
                     tabButtons.forEach(b => {
-                        b.classList.remove("active", "bg-emerald-950", "text-amber-400", "shadow-lg", "font-extrabold");
+                        b.classList.remove("active", "bg-emerald-950", "text-emerald-300", "shadow-lg", "font-extrabold");
                         b.classList.add("bg-white", "text-slate-700", "border", "border-slate-200", "font-bold");
                     });
-                    btn.classList.add("active", "bg-emerald-950", "text-amber-400", "shadow-lg", "font-extrabold");
+                    btn.classList.add("active", "bg-emerald-950", "text-emerald-300", "shadow-lg", "font-extrabold");
                     btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-200", "font-bold");
 
                     panels.forEach(p => {
@@ -783,76 +783,68 @@
                 const w = canvas.width;
                 const h = canvas.height;
 
+                // Matching Emerald & Mint-Green Gradient Theme
                 const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-                bgGrad.addColorStop(0, "#022c22");
-                bgGrad.addColorStop(0.55, "#033a2c");
-                bgGrad.addColorStop(1, "#011f18");
+                bgGrad.addColorStop(0, "#043326");
+                bgGrad.addColorStop(0.55, "#064735");
+                bgGrad.addColorStop(1, "#02221a");
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.04)";
-                ctx.lineWidth = 1;
-                for (let gx = 48; gx < w - 48; gx += 48) {
-                    ctx.beginPath();
-                    ctx.moveTo(gx, 48);
-                    ctx.lineTo(gx, h - 48);
-                    ctx.stroke();
-                }
-                for (let gy = 48; gy < h - 48; gy += 48) {
-                    ctx.beginPath();
-                    ctx.moveTo(48, gy);
-                    ctx.lineTo(w - 48, gy);
-                    ctx.stroke();
-                }
+                // Soft glowing emerald/mint ambient sweeps
+                const topLeftGlow = ctx.createRadialGradient(90, 90, 20, 120, 120, 460);
+                topLeftGlow.addColorStop(0, "rgba(74, 222, 128, 0.28)");
+                topLeftGlow.addColorStop(1, "rgba(74, 222, 128, 0)");
+                ctx.fillStyle = topLeftGlow;
+                ctx.fillRect(0, 0, w, h);
 
-                const outerGold = ctx.createLinearGradient(0, 0, w, h);
-                outerGold.addColorStop(0, "#f59e0b");
-                outerGold.addColorStop(0.5, "#fde047");
-                outerGold.addColorStop(1, "#d97706");
-                ctx.strokeStyle = outerGold;
-                ctx.lineWidth = 9;
-                drawRoundedRect(ctx, 24, 24, w - 48, h - 48, 22);
+                const bottomRightGlow = ctx.createRadialGradient(w - 110, h - 140, 20, w - 110, h - 140, 500);
+                bottomRightGlow.addColorStop(0, "rgba(16, 185, 129, 0.22)");
+                bottomRightGlow.addColorStop(1, "rgba(16, 185, 129, 0)");
+                ctx.fillStyle = bottomRightGlow;
+                ctx.fillRect(0, 0, w, h);
+
+                // Curved green accent ribbon on top-left matching reference image
+                ctx.save();
+                ctx.strokeStyle = "rgba(74, 222, 128, 0.55)";
+                ctx.lineWidth = 10;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(0, 225);
+                ctx.quadraticCurveTo(155, 150, 240, 0);
                 ctx.stroke();
+                ctx.restore();
 
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
-                ctx.lineWidth = 3;
-                drawRoundedRect(ctx, 46, 46, w - 92, h - 92, 16);
-                ctx.stroke();
-
-                ctx.fillStyle = "rgba(1, 31, 24, 0.62)";
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
-                ctx.lineWidth = 2;
-                drawRoundedRect(ctx, 74, 72, w - 148, 118, 22);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "700 31px 'Amiri', serif";
+                // Top Quranic Verse Section (clean, open layout matching reference image)
+                ctx.fillStyle = "#ecfdf5";
+                ctx.font = "700 32px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 125);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 118);
 
-                ctx.fillStyle = "#d1fae5";
+                ctx.fillStyle = "#a7f3d0";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 167);
+                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 162);
 
+                // Dual Logo Container
                 const logoBarX = 126;
-                const logoBarY = 212;
+                const logoBarY = 204;
                 const logoBarW = w - 252;
-                const logoBarH = 128;
+                const logoBarH = 126;
 
-                ctx.fillStyle = "rgba(1, 31, 24, 0.65)";
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.42)";
+                ctx.fillStyle = "rgba(2, 34, 26, 0.58)";
+                ctx.strokeStyle = "rgba(167, 243, 208, 0.34)";
                 ctx.lineWidth = 2;
                 drawRoundedRect(ctx, logoBarX, logoBarY, logoBarW, logoBarH, 28);
                 ctx.fill();
                 ctx.stroke();
 
+                // Left Inner Box (IJT Logo)
                 const leftBoxX = logoBarX + 22;
-                const leftBoxY = logoBarY + 14;
+                const leftBoxY = logoBarY + 13;
                 const leftBoxW = 240;
                 const leftBoxH = 100;
-                ctx.fillStyle = "#011f18";
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+                ctx.fillStyle = "rgba(2, 34, 26, 0.72)";
+                ctx.strokeStyle = "rgba(167, 243, 208, 0.35)";
                 ctx.lineWidth = 2;
                 drawRoundedRect(ctx, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 20);
                 ctx.fill();
@@ -864,11 +856,12 @@
                     drawContainedLogo(furqanImg, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 10);
                 }
 
+                // Center Divider
                 const divX = leftBoxX + leftBoxW + 30;
                 const divGrad = ctx.createLinearGradient(0, logoBarY + 20, 0, logoBarY + logoBarH - 20);
-                divGrad.addColorStop(0, "rgba(251, 191, 36, 0)");
-                divGrad.addColorStop(0.5, "rgba(251, 191, 36, 0.8)");
-                divGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
+                divGrad.addColorStop(0, "rgba(167, 243, 208, 0)");
+                divGrad.addColorStop(0.5, "rgba(167, 243, 208, 0.7)");
+                divGrad.addColorStop(1, "rgba(167, 243, 208, 0)");
                 ctx.strokeStyle = divGrad;
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
@@ -876,12 +869,13 @@
                 ctx.lineTo(divX, logoBarY + logoBarH - 20);
                 ctx.stroke();
 
+                // Right Inner Box (Al-Furqan 6.0 Logo)
                 const rightBoxX = divX + 30;
-                const rightBoxY = logoBarY + 14;
+                const rightBoxY = logoBarY + 13;
                 const rightBoxW = logoBarX + logoBarW - 22 - rightBoxX;
                 const rightBoxH = 100;
-                ctx.fillStyle = "#011f18";
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+                ctx.fillStyle = "rgba(2, 34, 26, 0.72)";
+                ctx.strokeStyle = "rgba(167, 243, 208, 0.35)";
                 ctx.lineWidth = 2;
                 drawRoundedRect(ctx, rightBoxX, rightBoxY, rightBoxW, rightBoxH, 20);
                 ctx.fill();
@@ -894,109 +888,79 @@
                     drawContainedLogo(activeRightLogo, rightBoxX, rightBoxY, rightBoxW, rightBoxH, 10);
                 }
 
-                const titleGrad = ctx.createLinearGradient(0, 365, 0, 435);
-                titleGrad.addColorStop(0, "#fde047");
-                titleGrad.addColorStop(0.55, "#f59e0b");
-                titleGrad.addColorStop(1, "#d97706");
+                // Main Title: AL-FURQAN 6.0
+                const titleGrad = ctx.createLinearGradient(0, 355, 0, 428);
+                titleGrad.addColorStop(0, "#ffffff");
+                titleGrad.addColorStop(0.55, "#a7f3d0");
+                titleGrad.addColorStop(1, "#6ee7b7");
                 ctx.fillStyle = titleGrad;
-                ctx.font = "900 78px 'Cinzel', serif";
-                ctx.fillText("AL-FURQAN 6.0", w / 2, 422);
+                ctx.font = "900 76px 'Cinzel', serif";
+                ctx.fillText("AL-FURQAN 6.0", w / 2, 412);
 
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ANNUAL TARBIYAT GAH", w / 2, 470);
+                ctx.fillStyle = "#ecfdf5";
+                ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText("ANNUAL TARBIYAT GAH", w / 2, 460);
 
-                ctx.fillStyle = "rgba(1, 31, 24, 0.52)";
-                ctx.strokeStyle = "rgba(251, 191, 36, 0.82)";
-                ctx.lineWidth = 3;
-                drawRoundedRect(ctx, 106, 500, w - 212, 520, 30);
-                ctx.fill();
-                ctx.stroke();
+                // Borderless Photo Area (drawn cleanly with zero border when uploaded)
+                const hasPhoto = Boolean(uploadedImg);
+                const photoW = 360;
+                const photoH = 295;
+                const photoX = (w - photoW) / 2;
+                const photoY = 492;
 
-                const frameW = 365;
-                const frameH = 290;
-                const frameX = (w - frameW) / 2;
-                const frameY = 528;
-
-                ctx.fillStyle = "#053b2d";
-                drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 24);
-                ctx.fill();
-
-                if (uploadedImg) {
-                    ctx.save();
-                    drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 24);
-                    ctx.clip();
-
-                    const scale = Math.max(frameW / uploadedImg.width, frameH / uploadedImg.height);
+                if (hasPhoto) {
+                    const scale = Math.max(photoW / uploadedImg.width, photoH / uploadedImg.height);
                     const dw = uploadedImg.width * scale;
                     const dh = uploadedImg.height * scale;
-                    ctx.drawImage(uploadedImg, frameX + (frameW - dw) / 2, frameY + (frameH - dh) / 2, dw, dh);
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(photoX, photoY, photoW, photoH);
+                    ctx.clip();
+                    ctx.drawImage(uploadedImg, photoX + (photoW - dw) / 2, photoY + (photoH - dh) / 2, dw, dh);
                     ctx.restore();
-                } else {
-                    const cx = w / 2;
-                    const cy = frameY + frameH / 2 - 14;
-                    ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, 52, 0, Math.PI * 2);
-                    ctx.stroke();
-
-                    ctx.fillStyle = "#fbbf24";
-                    ctx.beginPath();
-                    ctx.arc(cx, cy - 14, 18, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.arc(cx, cy + 32, 30, Math.PI, 0, false);
-                    ctx.fill();
-
-                    ctx.fillStyle = "#a7f3d0";
-                    ctx.font = "700 21px 'Plus Jakarta Sans', sans-serif";
-                    ctx.fillText("Your Photo Here", cx, frameY + frameH - 30);
                 }
 
-                ctx.strokeStyle = "#fbbf24";
-                ctx.lineWidth = 3.5;
-                drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 24);
-                ctx.stroke();
-
-                const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "ibrahim ilyas";
-                let nameFontSize = 54;
+                // Name below photo (default: "Name")
+                const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Name";
+                const nameY = hasPhoto ? 852 : 635;
+                let nameFontSize = 58;
                 ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
-                while (ctx.measureText(guestName).width > (w - 260) && nameFontSize > 34) {
+                while (ctx.measureText(guestName).width > (w - 180) && nameFontSize > 34) {
                     nameFontSize -= 2;
                     ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
                 }
                 ctx.fillStyle = "#ffffff";
-                ctx.fillText(guestName, w / 2, 878);
+                ctx.fillText(guestName, w / 2, nameY);
 
-                ctx.fillStyle = "#fbbf24";
+                ctx.fillStyle = "#6ee7b7";
                 ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, 926);
-
-                ctx.fillStyle = "#e2e8f0";
-                ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, 974);
-
-                const pillGrad = ctx.createLinearGradient(106, 1048, w - 106, 1124);
-                pillGrad.addColorStop(0, "#d97706");
-                pillGrad.addColorStop(0.5, "#fbbf24");
-                pillGrad.addColorStop(1, "#d97706");
-                ctx.fillStyle = pillGrad;
-                drawRoundedRect(ctx, 106, 1048, w - 212, 76, 38);
-                ctx.fill();
-
-                ctx.fillStyle = "#011f18";
-                ctx.font = "900 25px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, 1095);
-
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, 1178);
+                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 50);
 
                 ctx.fillStyle = "#d1fae5";
+                ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, nameY + 96);
+
+                // Date & Venue Pill matching the green/mint theme
+                const pillGrad = ctx.createLinearGradient(110, 1046, w - 110, 1122);
+                pillGrad.addColorStop(0, "#10b981");
+                pillGrad.addColorStop(0.5, "#6ee7b7");
+                pillGrad.addColorStop(1, "#059669");
+                ctx.fillStyle = pillGrad;
+                drawRoundedRect(ctx, 110, 1046, w - 220, 76, 38);
+                ctx.fill();
+
+                ctx.fillStyle = "#02221a";
+                ctx.font = "900 25px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, 1093);
+
+                // Footer Program Highlights
+                ctx.fillStyle = "#ecfdf5";
+                ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, 1176);
+
+                ctx.fillStyle = "#a7f3d0";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Bonfire & Much More Activities | IJT Wah-Taxila", w / 2, 1220);
+                ctx.fillText("Bonfire & Much More Activities | IJT Wah-Taxila", w / 2, 1218);
             }
 
             if (nameInput) {
@@ -1037,7 +1001,7 @@
                     ClientGuard.runHeavy("downloadCard", () => {
                         drawCard();
                         const link = document.createElement("a");
-                        const cleanName = ((nameInput && nameInput.value.trim()) || "ibrahim-ilyas")
+                        const cleanName = ((nameInput && nameInput.value.trim()) || "Name")
                             .replace(/[^a-zA-Z0-9_-]+/g, "-");
                         link.download = `Al-Furqan-6.0-Card-${cleanName}.png`;
                         link.href = canvas.toDataURL("image/png");
@@ -1053,7 +1017,7 @@
                         alert(check.reason);
                         return;
                     }
-                    const guest = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "ibrahim ilyas";
+                    const guest = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Name";
                     const text = `Assalam-o-Alaikum! ${guest} invites you to *Al-Furqan 6.0* (Annual Tarbiyat Gah by IJT Wah-Taxila) on *11–13 Dec 2026* at *${CONFIG.venueName}*.\n\nWebsite: ${window.location.href}`;
                     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
                 });
@@ -1089,4 +1053,4 @@
         })();
     </script>
 </body>
-</html> 
+</html>
