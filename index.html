@@ -435,7 +435,7 @@
                         </div>
                     </div>
                     <span class="text-xs font-semibold text-slate-400 mt-3 flex items-center gap-1.5">
-                        <i class="fa-solid fa-mobile-screen"></i> Story &amp; Status Ready Size (1080 × 1350)
+                        <i class="fa-solid fa-mobile-screen"></i> Story, Status &amp; DP Ready Size (1080 × 1350)
                     </span>
                 </div>
             </div>
@@ -756,8 +756,8 @@
             let offsetY = 0; // -1 to 1
             let zoomFactor = 1; // 1 to 2.2
 
-            // Borderless photo box geometry on 1080x1350 canvas
-            const photoBox = { x: 340, y: 365, w: 400, h: 325 };
+            // Larger borderless photo box geometry on 1080x1350 canvas
+            const photoBox = { x: 300, y: 292, w: 480, h: 390 };
 
             const ijtImg = new Image();
             ijtImg.src = "./ijt-logo.png";
@@ -850,7 +850,7 @@
                 const w = canvas.width;
                 const h = canvas.height;
 
-                // Matching Emerald & Mint-Green Gradient Theme (no borders/boxes)
+                // Matching Emerald & Mint-Green Gradient Theme
                 const bgGrad = ctx.createLinearGradient(0, 0, w, h);
                 bgGrad.addColorStop(0, "#043326");
                 bgGrad.addColorStop(0.55, "#064735");
@@ -880,29 +880,29 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Top Left: Jamiat Logo (borderless)
-                const topLeftLogoBox = { x: 56, y: 44, w: 145, h: 105 };
+                // Top Left: Jamiat Logo pushed further toward top-left corner
+                const topLeftLogoBox = { x: 34, y: 28, w: 142, h: 102 };
                 if (ijtImg.complete && ijtImg.naturalWidth > 0) {
-                    drawContainedLogo(ijtImg, topLeftLogoBox.x, topLeftLogoBox.y, topLeftLogoBox.w, topLeftLogoBox.h, 4);
+                    drawContainedLogo(ijtImg, topLeftLogoBox.x, topLeftLogoBox.y, topLeftLogoBox.w, topLeftLogoBox.h, 2);
                 }
 
-                // Top Right (above ayat): Al-Furqan 6.0 Urdu Logo (borderless)
-                const topRightLogoBox = { x: w - 275, y: 42, w: 220, h: 112 };
+                // Top Right: Al-Furqan 6.0 Urdu Logo aligned evenly with Jamiat logo
+                const topRightLogoBox = { x: w - 252, y: 26, w: 218, h: 106 };
                 if (furqanImg.complete && furqanImg.naturalWidth > 0) {
-                    drawContainedLogo(furqanImg, topRightLogoBox.x, topRightLogoBox.y, topRightLogoBox.w, topRightLogoBox.h, 4);
+                    drawContainedLogo(furqanImg, topRightLogoBox.x, topRightLogoBox.y, topRightLogoBox.w, topRightLogoBox.h, 2);
                 }
 
-                // Ayat below top logos (no box or border)
+                // Ayat positioned below the top logos
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 32px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 215);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 208);
 
                 ctx.fillStyle = "#a7f3d0";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 260);
+                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 252);
 
-                // Borderless Photo rendering with user-adjustable pan & zoom
+                // Larger borderless photo rendering with user-adjustable pan & zoom
                 const hasPhoto = Boolean(uploadedImg);
                 if (hasPhoto) {
                     const baseScale = Math.max(photoBox.w / uploadedImg.width, photoBox.h / uploadedImg.height);
@@ -921,12 +921,12 @@
                     ctx.restore();
                 }
 
-                // Name below photo (default: "Name")
+                // Name and organizer block below picture
                 const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Name";
-                const nameY = hasPhoto ? 758 : 540;
-                let nameFontSize = 58;
+                const nameY = hasPhoto ? 735 : 515;
+                let nameFontSize = 60;
                 ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
-                while (ctx.measureText(guestName).width > (w - 180) && nameFontSize > 34) {
+                while (ctx.measureText(guestName).width > (w - 160) && nameFontSize > 34) {
                     nameFontSize -= 2;
                     ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
                 }
@@ -935,33 +935,36 @@
 
                 ctx.fillStyle = "#6ee7b7";
                 ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 52);
+                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 50);
 
                 ctx.fillStyle = "#d1fae5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, nameY + 100);
+                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, nameY + 96);
 
-                // Date & Venue Pill
-                const pillGrad = ctx.createLinearGradient(110, 1046, w - 110, 1122);
+                // Tighter spacing before 11–13 DEC 2026 pill for compact DP framing
+                const pillY = hasPhoto ? 928 : 708;
+                const pillGrad = ctx.createLinearGradient(110, pillY, w - 110, pillY + 76);
                 pillGrad.addColorStop(0, "#10b981");
                 pillGrad.addColorStop(0.5, "#6ee7b7");
                 pillGrad.addColorStop(1, "#059669");
                 ctx.fillStyle = pillGrad;
-                drawRoundedRect(ctx, 110, 1046, w - 220, 76, 38);
+                drawRoundedRect(ctx, 110, pillY, w - 220, 76, 38);
                 ctx.fill();
 
                 ctx.fillStyle = "#02221a";
                 ctx.font = "900 25px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, 1093);
+                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, pillY + 47);
 
                 // Footer Program Highlights
+                const line1Y = pillY + 126;
+                const line2Y = pillY + 168;
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, 1176);
+                ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, line1Y);
 
                 ctx.fillStyle = "#a7f3d0";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("Bonfire & Much More Activities | IJT Wah-Taxila", w / 2, 1218);
+                ctx.fillText("Bonfire & Much More Activities | IJT Wah-Taxila", w / 2, line2Y);
             }
 
             // Drag photo directly on canvas
