@@ -850,7 +850,7 @@
                 const w = canvas.width;
                 const h = canvas.height;
 
-                // Matching Emerald & Mint-Green Gradient Theme
+                // Clean Emerald & Mint-Green Gradient Theme
                 const bgGrad = ctx.createLinearGradient(0, 0, w, h);
                 bgGrad.addColorStop(0, "#043326");
                 bgGrad.addColorStop(0.55, "#064735");
@@ -870,17 +870,7 @@
                 ctx.fillStyle = bottomRightGlow;
                 ctx.fillRect(0, 0, w, h);
 
-                ctx.save();
-                ctx.strokeStyle = "rgba(74, 222, 128, 0.55)";
-                ctx.lineWidth = 10;
-                ctx.lineCap = "round";
-                ctx.beginPath();
-                ctx.moveTo(0, 225);
-                ctx.quadraticCurveTo(155, 150, 240, 0);
-                ctx.stroke();
-                ctx.restore();
-
-                // Top Left: Jamiat Logo pushed further toward top-left corner
+                // Top Left: Jamiat Logo in top-left corner
                 const topLeftLogoBox = { x: 34, y: 28, w: 142, h: 102 };
                 if (ijtImg.complete && ijtImg.naturalWidth > 0) {
                     drawContainedLogo(ijtImg, topLeftLogoBox.x, topLeftLogoBox.y, topLeftLogoBox.w, topLeftLogoBox.h, 2);
