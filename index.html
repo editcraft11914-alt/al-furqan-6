@@ -356,7 +356,7 @@
                             <label for="cardName" class="block text-sm font-bold text-slate-700 mb-1.5">Your Name *</label>
                             <div class="relative">
                                 <i class="fa-solid fa-user absolute left-4 top-3.5 text-slate-400"></i>
-                                <input type="text" id="cardName" placeholder="e.g. Asad Abdullah Masood" maxlength="32"
+                                <input type="text" id="cardName" placeholder="e.g. ibrahim ilyas" maxlength="32"
                                     class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 outline-none bg-white font-semibold transition">
                             </div>
                         </div>
@@ -605,7 +605,6 @@
 
     <script>
         (function initApp() {
-            // Live Countdown Timer for 11 Dec 2026, 5:30 PM PKT
             const daysEl = document.getElementById("cdDays");
             const hoursEl = document.getElementById("cdHours");
             const minutesEl = document.getElementById("cdMinutes");
@@ -961,7 +960,7 @@
                 drawRoundedRect(ctx, frameX, frameY, frameW, frameH, 24);
                 ctx.stroke();
 
-                const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Asad Abdullah Masood";
+                const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "ibrahim ilyas";
                 let nameFontSize = 54;
                 ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
                 while (ctx.measureText(guestName).width > (w - 260) && nameFontSize > 34) {
@@ -1038,7 +1037,7 @@
                     ClientGuard.runHeavy("downloadCard", () => {
                         drawCard();
                         const link = document.createElement("a");
-                        const cleanName = ((nameInput && nameInput.value.trim()) || "Al-Furqan-6.0-Card")
+                        const cleanName = ((nameInput && nameInput.value.trim()) || "ibrahim-ilyas")
                             .replace(/[^a-zA-Z0-9_-]+/g, "-");
                         link.download = `Al-Furqan-6.0-Card-${cleanName}.png`;
                         link.href = canvas.toDataURL("image/png");
@@ -1054,7 +1053,7 @@
                         alert(check.reason);
                         return;
                     }
-                    const guest = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "a friend";
+                    const guest = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "ibrahim ilyas";
                     const text = `Assalam-o-Alaikum! ${guest} invites you to *Al-Furqan 6.0* (Annual Tarbiyat Gah by IJT Wah-Taxila) on *11–13 Dec 2026* at *${CONFIG.venueName}*.\n\nWebsite: ${window.location.href}`;
                     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
                 });
@@ -1090,4 +1089,4 @@
         })();
     </script>
 </body>
-</html>
+</html> 
