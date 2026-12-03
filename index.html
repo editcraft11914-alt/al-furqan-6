@@ -374,6 +374,43 @@
                             </div>
                             <input type="file" id="cardPhoto" accept="image/*" class="hidden">
                         </div>
+
+                        <!-- Photo Position & Zoom Controls -->
+                        <div id="photoAdjustControls" class="hidden space-y-3.5 p-4 rounded-2xl bg-white border border-emerald-200/80 shadow-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+                                    <i class="fa-solid fa-arrows-up-down-left-right mr-1"></i> Adjust Photo Position &amp; Zoom
+                                </span>
+                                <button id="resetPhotoPosBtn" type="button" class="text-xs font-bold text-emerald-700 hover:text-emerald-950 underline cursor-pointer">
+                                    Reset
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Drag directly on the photo on the card or use sliders below.</p>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                                    <span>Left / Right</span>
+                                    <span id="posXVal">0%</span>
+                                </div>
+                                <input type="range" id="photoPosX" min="-100" max="100" value="0" class="w-full accent-emerald-700 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                                    <span>Up / Down</span>
+                                    <span id="posYVal">0%</span>
+                                </div>
+                                <input type="range" id="photoPosY" min="-100" max="100" value="0" class="w-full accent-emerald-700 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                                    <span>Zoom</span>
+                                    <span id="zoomVal">100%</span>
+                                </div>
+                                <input type="range" id="photoZoom" min="100" max="220" value="100" class="w-full accent-emerald-700 cursor-pointer">
+                            </div>
+                        </div>
                     </div>
 
                     <div class="mt-8 space-y-3.5">
@@ -394,7 +431,7 @@
                 <div class="lg:col-span-7 flex flex-col items-center">
                     <div class="relative p-2 rounded-[28px] bg-gradient-to-br from-emerald-300 via-emerald-700 to-teal-400 shadow-2xl">
                         <div class="w-full max-w-[400px] rounded-[20px] overflow-hidden bg-[#02221a]">
-                            <canvas id="invitationCanvas" width="1080" height="1350" class="w-full h-auto block"></canvas>
+                            <canvas id="invitationCanvas" width="1080" height="1350" class="w-full h-auto block touch-none"></canvas>
                         </div>
                     </div>
                     <span class="text-xs font-semibold text-slate-400 mt-3 flex items-center gap-1.5">
@@ -604,7 +641,6 @@
 
     <script>
         (function initApp() {
-            // Live Countdown Timer for 11 Dec 2026, 5:30 PM PKT
             const daysEl = document.getElementById("cdDays");
             const hoursEl = document.getElementById("cdHours");
             const minutesEl = document.getElementById("cdMinutes");
@@ -704,10 +740,24 @@
             const photoInput = document.getElementById("cardPhoto");
             const photoFileName = document.getElementById("photoFileName");
             const removePhotoBtn = document.getElementById("removePhotoBtn");
+            const photoAdjustControls = document.getElementById("photoAdjustControls");
+            const photoPosX = document.getElementById("photoPosX");
+            const photoPosY = document.getElementById("photoPosY");
+            const photoZoom = document.getElementById("photoZoom");
+            const posXVal = document.getElementById("posXVal");
+            const posYVal = document.getElementById("posYVal");
+            const zoomVal = document.getElementById("zoomVal");
+            const resetPhotoPosBtn = document.getElementById("resetPhotoPosBtn");
             const downloadCardBtn = document.getElementById("downloadCardBtn");
             const shareCardWhatsappBtn = document.getElementById("shareCardWhatsappBtn");
 
             let uploadedImg = null;
+            let offsetX = 0; // -1 to 1
+            let offsetY = 0; // -1 to 1
+            let zoomFactor = 1; // 1 to 2.2
+
+            // Borderless photo box geometry on 1080x1350 canvas
+            const photoBox = { x: 340, y: 365, w: 400, h: 325 };
 
             const ijtImg = new Image();
             ijtImg.src = "./ijt-logo.png";
@@ -719,6 +769,23 @@
 
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(() => drawCard());
+            }
+
+            function syncAdjustUI() {
+                if (photoPosX) photoPosX.value = Math.round(offsetX * 100);
+                if (photoPosY) photoPosY.value = Math.round(offsetY * 100);
+                if (photoZoom) photoZoom.value = Math.round(zoomFactor * 100);
+                if (posXVal) posXVal.textContent = `${Math.round(offsetX * 100)}%`;
+                if (posYVal) posYVal.textContent = `${Math.round(offsetY * 100)}%`;
+                if (zoomVal) zoomVal.textContent = `${Math.round(zoomFactor * 100)}%`;
+            }
+
+            function resetPhotoAdjust() {
+                offsetX = 0;
+                offsetY = 0;
+                zoomFactor = 1;
+                syncAdjustUI();
+                drawCard();
             }
 
             function drawRoundedRect(context, x, y, w, h, r) {
@@ -791,7 +858,6 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                // Soft glowing emerald/mint ambient sweeps
                 const topLeftGlow = ctx.createRadialGradient(90, 90, 20, 120, 120, 460);
                 topLeftGlow.addColorStop(0, "rgba(74, 222, 128, 0.28)");
                 topLeftGlow.addColorStop(1, "rgba(74, 222, 128, 0)");
@@ -804,7 +870,6 @@
                 ctx.fillStyle = bottomRightGlow;
                 ctx.fillRect(0, 0, w, h);
 
-                // Curved green accent ribbon on top-left matching reference image
                 ctx.save();
                 ctx.strokeStyle = "rgba(74, 222, 128, 0.55)";
                 ctx.lineWidth = 10;
@@ -815,114 +880,50 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Top Quranic Verse Section (clean, open layout matching reference image)
+                // Top Left: Jamiat Logo
+                const topLeftLogoBox = { x: 64, y: 48, w: 145, h: 105 };
+                if (ijtImg.complete && ijtImg.naturalWidth > 0) {
+                    drawContainedLogo(ijtImg, topLeftLogoBox.x, topLeftLogoBox.y, topLeftLogoBox.w, topLeftLogoBox.h, 6);
+                }
+
+                // Top Right (above ayat): Al-Furqan 6.0 Urdu Logo
+                const topRightLogoBox = { x: w - 274, y: 46, w: 210, h: 110 };
+                if (furqanImg.complete && furqanImg.naturalWidth > 0) {
+                    drawContainedLogo(furqanImg, topRightLogoBox.x, topRightLogoBox.y, topRightLogoBox.w, topRightLogoBox.h, 6);
+                }
+
+                // Quranic Verse below top corner logos
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 32px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 118);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 220);
 
                 ctx.fillStyle = "#a7f3d0";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 162);
+                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 266);
 
-                // Dual Logo Container
-                const logoBarX = 126;
-                const logoBarY = 204;
-                const logoBarW = w - 252;
-                const logoBarH = 126;
-
-                ctx.fillStyle = "rgba(2, 34, 26, 0.58)";
-                ctx.strokeStyle = "rgba(167, 243, 208, 0.34)";
-                ctx.lineWidth = 2;
-                drawRoundedRect(ctx, logoBarX, logoBarY, logoBarW, logoBarH, 28);
-                ctx.fill();
-                ctx.stroke();
-
-                // Left Inner Box (IJT Logo)
-                const leftBoxX = logoBarX + 22;
-                const leftBoxY = logoBarY + 13;
-                const leftBoxW = 240;
-                const leftBoxH = 100;
-                ctx.fillStyle = "rgba(2, 34, 26, 0.72)";
-                ctx.strokeStyle = "rgba(167, 243, 208, 0.35)";
-                ctx.lineWidth = 2;
-                drawRoundedRect(ctx, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 20);
-                ctx.fill();
-                ctx.stroke();
-
-                if (ijtImg.complete && ijtImg.naturalWidth > 0) {
-                    drawContainedLogo(ijtImg, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 10);
-                } else if (furqanImg.complete && furqanImg.naturalWidth > 0) {
-                    drawContainedLogo(furqanImg, leftBoxX, leftBoxY, leftBoxW, leftBoxH, 10);
-                }
-
-                // Center Divider
-                const divX = leftBoxX + leftBoxW + 30;
-                const divGrad = ctx.createLinearGradient(0, logoBarY + 20, 0, logoBarY + logoBarH - 20);
-                divGrad.addColorStop(0, "rgba(167, 243, 208, 0)");
-                divGrad.addColorStop(0.5, "rgba(167, 243, 208, 0.7)");
-                divGrad.addColorStop(1, "rgba(167, 243, 208, 0)");
-                ctx.strokeStyle = divGrad;
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.moveTo(divX, logoBarY + 20);
-                ctx.lineTo(divX, logoBarY + logoBarH - 20);
-                ctx.stroke();
-
-                // Right Inner Box (Al-Furqan 6.0 Logo)
-                const rightBoxX = divX + 30;
-                const rightBoxY = logoBarY + 13;
-                const rightBoxW = logoBarX + logoBarW - 22 - rightBoxX;
-                const rightBoxH = 100;
-                ctx.fillStyle = "rgba(2, 34, 26, 0.72)";
-                ctx.strokeStyle = "rgba(167, 243, 208, 0.35)";
-                ctx.lineWidth = 2;
-                drawRoundedRect(ctx, rightBoxX, rightBoxY, rightBoxW, rightBoxH, 20);
-                ctx.fill();
-                ctx.stroke();
-
-                const activeRightLogo = (furqanImg.complete && furqanImg.naturalWidth > 0)
-                    ? furqanImg
-                    : ((ijtImg.complete && ijtImg.naturalWidth > 0) ? ijtImg : null);
-                if (activeRightLogo) {
-                    drawContainedLogo(activeRightLogo, rightBoxX, rightBoxY, rightBoxW, rightBoxH, 10);
-                }
-
-                // Main Title: AL-FURQAN 6.0
-                const titleGrad = ctx.createLinearGradient(0, 355, 0, 428);
-                titleGrad.addColorStop(0, "#ffffff");
-                titleGrad.addColorStop(0.55, "#a7f3d0");
-                titleGrad.addColorStop(1, "#6ee7b7");
-                ctx.fillStyle = titleGrad;
-                ctx.font = "900 76px 'Cinzel', serif";
-                ctx.fillText("AL-FURQAN 6.0", w / 2, 412);
-
-                ctx.fillStyle = "#ecfdf5";
-                ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ANNUAL TARBIYAT GAH", w / 2, 460);
-
-                // Borderless Photo Area (drawn cleanly with zero border when uploaded)
+                // Borderless Photo rendering with user-adjustable pan & zoom
                 const hasPhoto = Boolean(uploadedImg);
-                const photoW = 360;
-                const photoH = 295;
-                const photoX = (w - photoW) / 2;
-                const photoY = 492;
-
                 if (hasPhoto) {
-                    const scale = Math.max(photoW / uploadedImg.width, photoH / uploadedImg.height);
-                    const dw = uploadedImg.width * scale;
-                    const dh = uploadedImg.height * scale;
+                    const baseScale = Math.max(photoBox.w / uploadedImg.width, photoBox.h / uploadedImg.height);
+                    const dw = uploadedImg.width * baseScale * zoomFactor;
+                    const dh = uploadedImg.height * baseScale * zoomFactor;
+                    const maxShiftX = Math.max(40, (dw - photoBox.w) / 2 + photoBox.w * 0.25);
+                    const maxShiftY = Math.max(40, (dh - photoBox.h) / 2 + photoBox.h * 0.25);
+                    const centerX = photoBox.x + photoBox.w / 2 + offsetX * maxShiftX;
+                    const centerY = photoBox.y + photoBox.h / 2 + offsetY * maxShiftY;
+
                     ctx.save();
                     ctx.beginPath();
-                    ctx.rect(photoX, photoY, photoW, photoH);
+                    ctx.rect(photoBox.x, photoBox.y, photoBox.w, photoBox.h);
                     ctx.clip();
-                    ctx.drawImage(uploadedImg, photoX + (photoW - dw) / 2, photoY + (photoH - dh) / 2, dw, dh);
+                    ctx.drawImage(uploadedImg, centerX - dw / 2, centerY - dh / 2, dw, dh);
                     ctx.restore();
                 }
 
                 // Name below photo (default: "Name")
                 const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Name";
-                const nameY = hasPhoto ? 852 : 635;
+                const nameY = hasPhoto ? 758 : 540;
                 let nameFontSize = 58;
                 ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
                 while (ctx.measureText(guestName).width > (w - 180) && nameFontSize > 34) {
@@ -934,13 +935,13 @@
 
                 ctx.fillStyle = "#6ee7b7";
                 ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 50);
+                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 52);
 
                 ctx.fillStyle = "#d1fae5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, nameY + 96);
+                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, nameY + 100);
 
-                // Date & Venue Pill matching the green/mint theme
+                // Date & Venue Pill
                 const pillGrad = ctx.createLinearGradient(110, 1046, w - 110, 1122);
                 pillGrad.addColorStop(0, "#10b981");
                 pillGrad.addColorStop(0.5, "#6ee7b7");
@@ -963,6 +964,82 @@
                 ctx.fillText("Bonfire & Much More Activities | IJT Wah-Taxila", w / 2, 1218);
             }
 
+            // Drag photo directly on canvas
+            let isDraggingPhoto = false;
+            let lastPointerX = 0;
+            let lastPointerY = 0;
+
+            function getCanvasCoords(clientX, clientY) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            }
+
+            if (canvas) {
+                canvas.addEventListener("pointerdown", (e) => {
+                    if (!uploadedImg) return;
+                    const pt = getCanvasCoords(e.clientX, e.clientY);
+                    if (pt.x >= photoBox.x && pt.x <= photoBox.x + photoBox.w && pt.y >= photoBox.y && pt.y <= photoBox.y + photoBox.h) {
+                        isDraggingPhoto = true;
+                        lastPointerX = pt.x;
+                        lastPointerY = pt.y;
+                        canvas.setPointerCapture(e.pointerId);
+                    }
+                });
+
+                canvas.addEventListener("pointermove", (e) => {
+                    if (!isDraggingPhoto || !uploadedImg) return;
+                    const pt = getCanvasCoords(e.clientX, e.clientY);
+                    const dx = pt.x - lastPointerX;
+                    const dy = pt.y - lastPointerY;
+                    lastPointerX = pt.x;
+                    lastPointerY = pt.y;
+
+                    offsetX = Math.max(-1, Math.min(1, offsetX + dx / 140));
+                    offsetY = Math.max(-1, Math.min(1, offsetY + dy / 140));
+                    syncAdjustUI();
+                    drawCard();
+                });
+
+                const stopDrag = () => {
+                    isDraggingPhoto = false;
+                };
+                canvas.addEventListener("pointerup", stopDrag);
+                canvas.addEventListener("pointercancel", stopDrag);
+            }
+
+            if (photoPosX) {
+                photoPosX.addEventListener("input", () => {
+                    offsetX = Number(photoPosX.value) / 100;
+                    if (posXVal) posXVal.textContent = `${photoPosX.value}%`;
+                    drawCard();
+                });
+            }
+
+            if (photoPosY) {
+                photoPosY.addEventListener("input", () => {
+                    offsetY = Number(photoPosY.value) / 100;
+                    if (posYVal) posYVal.textContent = `${photoPosY.value}%`;
+                    drawCard();
+                });
+            }
+
+            if (photoZoom) {
+                photoZoom.addEventListener("input", () => {
+                    zoomFactor = Number(photoZoom.value) / 100;
+                    if (zoomVal) zoomVal.textContent = `${photoZoom.value}%`;
+                    drawCard();
+                });
+            }
+
+            if (resetPhotoPosBtn) {
+                resetPhotoPosBtn.addEventListener("click", resetPhotoAdjust);
+            }
+
             if (nameInput) {
                 nameInput.addEventListener("input", drawCard);
             }
@@ -976,8 +1053,13 @@
                         const img = new Image();
                         img.onload = () => {
                             uploadedImg = img;
+                            offsetX = 0;
+                            offsetY = 0;
+                            zoomFactor = 1;
+                            syncAdjustUI();
                             if (photoFileName) photoFileName.textContent = file.name;
                             if (removePhotoBtn) removePhotoBtn.classList.remove("hidden");
+                            if (photoAdjustControls) photoAdjustControls.classList.remove("hidden");
                             drawCard();
                         };
                         img.src = ev.target.result;
@@ -989,9 +1071,14 @@
             if (removePhotoBtn) {
                 removePhotoBtn.addEventListener("click", () => {
                     uploadedImg = null;
+                    offsetX = 0;
+                    offsetY = 0;
+                    zoomFactor = 1;
+                    syncAdjustUI();
                     if (photoInput) photoInput.value = "";
                     if (photoFileName) photoFileName.textContent = "Choose Image (JPG / PNG)";
                     removePhotoBtn.classList.add("hidden");
+                    if (photoAdjustControls) photoAdjustControls.classList.add("hidden");
                     drawCard();
                 });
             }
