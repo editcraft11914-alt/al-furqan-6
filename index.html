@@ -757,7 +757,7 @@
             let zoomFactor = 1; // 1 to 2.2
 
             // Borderless photo box geometry on 1080x1350 canvas
-            const photoBox = { x: 340, y: 492, w: 400, h: 315 };
+            const photoBox = { x: 340, y: 365, w: 400, h: 325 };
 
             const ijtImg = new Image();
             ijtImg.src = "./ijt-logo.png";
@@ -896,24 +896,11 @@
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 32px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 205);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 215);
 
                 ctx.fillStyle = "#a7f3d0";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 248);
-
-                // AL-FURQAN 6.0 & ANNUAL TARBIYAT GAH with safe clearance for Q
-                const titleGrad = ctx.createLinearGradient(0, 285, 0, 355);
-                titleGrad.addColorStop(0, "#ffffff");
-                titleGrad.addColorStop(0.55, "#a7f3d0");
-                titleGrad.addColorStop(1, "#6ee7b7");
-                ctx.fillStyle = titleGrad;
-                ctx.font = "900 72px 'Cinzel', serif";
-                ctx.fillText("AL-FURQAN 6.0", w / 2, 342);
-
-                ctx.fillStyle = "#ecfdf5";
-                ctx.font = "800 29px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ANNUAL TARBIYAT GAH", w / 2, 412);
+                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 260);
 
                 // Borderless Photo rendering with user-adjustable pan & zoom
                 const hasPhoto = Boolean(uploadedImg);
@@ -936,7 +923,7 @@
 
                 // Name below photo (default: "Name")
                 const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Name";
-                const nameY = hasPhoto ? 865 : 625;
+                const nameY = hasPhoto ? 758 : 540;
                 let nameFontSize = 58;
                 ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
                 while (ctx.measureText(guestName).width > (w - 180) && nameFontSize > 34) {
@@ -948,11 +935,11 @@
 
                 ctx.fillStyle = "#6ee7b7";
                 ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 50);
+                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 52);
 
                 ctx.fillStyle = "#d1fae5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, nameY + 96);
+                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT-E-TALABA WAH-TAXILA", w / 2, nameY + 100);
 
                 // Date & Venue Pill
                 const pillGrad = ctx.createLinearGradient(110, 1046, w - 110, 1122);
