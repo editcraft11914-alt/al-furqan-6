@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&family=Noto+Nastaliq+Urdu:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -756,7 +756,7 @@
             let zoomFactor = 1; // 1 to 2.2
 
             // Larger borderless photo box geometry on 1080x1350 canvas
-            const photoBox = { x: 300, y: 292, w: 480, h: 390 };
+            const photoBox = { x: 300, y: 308, w: 480, h: 374 };
 
             const ijtImg = new Image();
             ijtImg.src = "./ijt-logo.png";
@@ -881,15 +881,16 @@
                     drawContainedLogo(furqanImg, topRightLogoBox.x, topRightLogoBox.y, topRightLogoBox.w, topRightLogoBox.h, 2);
                 }
 
-                // Ayat positioned below the top logos
+                // Keep Arabic ayat unchanged
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 32px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 208);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 182);
 
+                // Urdu translation below Arabic ayat (replacing Surah reference)
                 ctx.fillStyle = "#a7f3d0";
-                ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 252);
+                ctx.font = "600 22px 'Noto Nastaliq Urdu', 'Amiri', serif";
+                ctx.fillText("اور اُس شخص کی بات سے اچھی بات اور کس کی ہو گی جس نے اللہ کی طرف بُلایا اور نیک عمل کیا اور کہا کہ میں مسلمان ہوں۔", w / 2, 246);
 
                 // Larger borderless photo rendering with user-adjustable pan & zoom
                 const hasPhoto = Boolean(uploadedImg);
