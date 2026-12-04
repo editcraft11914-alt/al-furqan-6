@@ -881,15 +881,22 @@
                     drawContainedLogo(furqanImg, topRightLogoBox.x, topRightLogoBox.y, topRightLogoBox.w, topRightLogoBox.h, 2);
                 }
 
-                // Ayat positioned below the top logos
+                // Translation of Surah Fussilat 41:33 in clean, refined font
                 ctx.fillStyle = "#ecfdf5";
-                ctx.font = "700 32px 'Amiri', serif";
+                ctx.font = "italic 600 26px 'Plus Jakarta Sans', sans-serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 208);
-
+                ctx.fillText(
+                    "“And who is better in speech than one who invites to Allah and does righteousness",
+                    w / 2,
+                    202
+                );
                 ctx.fillStyle = "#a7f3d0";
-                ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("(Surah Fussilat 41:33)", w / 2, 252);
+                ctx.font = "italic 600 25px 'Plus Jakarta Sans', sans-serif";
+                ctx.fillText(
+                    "and says, ‘Indeed, I am of the Muslims.’”",
+                    w / 2,
+                    240
+                );
 
                 // Larger borderless photo rendering with user-adjustable pan & zoom
                 const hasPhoto = Boolean(uploadedImg);
