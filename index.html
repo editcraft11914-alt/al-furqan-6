@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&family=Noto+Nastaliq+Urdu:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -755,8 +755,8 @@
             let offsetY = 0; // -1 to 1
             let zoomFactor = 1; // 1 to 2.2
 
-            // Larger borderless photo box geometry on 1080x1350 canvas
-            const photoBox = { x: 300, y: 308, w: 480, h: 374 };
+            // Adjusted borderless photo box for clean gap above Name & complete DP framing
+            const photoBox = { x: 315, y: 292, w: 450, h: 356 };
 
             const ijtImg = new Image();
             ijtImg.src = "./ijt-logo.png";
@@ -885,14 +885,14 @@
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 32px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 182);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 180);
 
-                // Urdu translation below Arabic ayat (replacing Surah reference)
+                // Smaller, delicate Urdu translation below Arabic ayat
                 ctx.fillStyle = "#a7f3d0";
-                ctx.font = "600 22px 'Noto Nastaliq Urdu', 'Amiri', serif";
-                ctx.fillText("اور اُس شخص کی بات سے اچھی بات اور کس کی ہو گی جس نے اللہ کی طرف بُلایا اور نیک عمل کیا اور کہا کہ میں مسلمان ہوں۔", w / 2, 246);
+                ctx.font = "500 16.5px 'Noto Nastaliq Urdu', 'Amiri', serif";
+                ctx.fillText("اور اُس شخص کی بات سے اچھی بات اور کس کی ہو گی جس نے اللہ کی طرف بُلایا اور نیک عمل کیا اور کہا کہ میں مسلمان ہوں۔", w / 2, 236);
 
-                // Larger borderless photo rendering with user-adjustable pan & zoom
+                // Borderless photo rendering with user-adjustable pan & zoom
                 const hasPhoto = Boolean(uploadedImg);
                 if (hasPhoto) {
                     const baseScale = Math.max(photoBox.w / uploadedImg.width, photoBox.h / uploadedImg.height);
@@ -911,10 +911,10 @@
                     ctx.restore();
                 }
 
-                // Name and organizer block below picture
+                // Name and organizer block with comfortable breathing room below photo
                 const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Name";
-                const nameY = hasPhoto ? 735 : 515;
-                let nameFontSize = 60;
+                const nameY = hasPhoto ? 726 : 515;
+                let nameFontSize = 58;
                 ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
                 while (ctx.measureText(guestName).width > (w - 160) && nameFontSize > 34) {
                     nameFontSize -= 2;
@@ -925,29 +925,28 @@
 
                 ctx.fillStyle = "#6ee7b7";
                 ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 50);
+                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 48);
 
                 ctx.fillStyle = "#d1fae5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT TALBA WAH-TAXILA", w / 2, nameY + 96);
+                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT TALBA WAH-TAXILA", w / 2, nameY + 92);
 
-                // Tighter spacing before 11–13 DEC 2026 pill for compact DP framing
-                const pillY = hasPhoto ? 928 : 708;
-                const pillGrad = ctx.createLinearGradient(110, pillY, w - 110, pillY + 76);
+                // Balanced pill & footer spacing for complete WhatsApp DP view
+                const pillY = hasPhoto ? 912 : 704;
+                const pillGrad = ctx.createLinearGradient(110, pillY, w - 110, pillY + 74);
                 pillGrad.addColorStop(0, "#10b981");
                 pillGrad.addColorStop(0.5, "#6ee7b7");
                 pillGrad.addColorStop(1, "#059669");
                 ctx.fillStyle = pillGrad;
-                drawRoundedRect(ctx, 110, pillY, w - 220, 76, 38);
+                drawRoundedRect(ctx, 110, pillY, w - 220, 74, 37);
                 ctx.fill();
 
                 ctx.fillStyle = "#02221a";
                 ctx.font = "900 25px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, pillY + 47);
+                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, pillY + 46);
 
-                // Footer Program Highlights
-                const line1Y = pillY + 126;
-                const line2Y = pillY + 168;
+                const line1Y = pillY + 122;
+                const line2Y = pillY + 162;
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
                 ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, line1Y);
