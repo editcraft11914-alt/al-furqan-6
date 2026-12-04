@@ -428,8 +428,8 @@
                 </div>
 
                 <div class="lg:col-span-7 flex flex-col items-center">
-                    <div class="relative p-2 rounded-[28px] bg-gradient-to-br from-emerald-300 via-emerald-700 to-teal-400 shadow-2xl">
-                        <div class="w-full max-w-[400px] rounded-[20px] overflow-hidden bg-[#02221a]">
+                    <div class="relative p-2.5 rounded-[34px] bg-gradient-to-br from-emerald-300 via-emerald-700 to-teal-400 shadow-2xl">
+                        <div class="w-full max-w-[400px] rounded-[26px] overflow-hidden bg-[#02221a]">
                             <canvas id="invitationCanvas" width="1080" height="1350" class="w-full h-auto block touch-none"></canvas>
                         </div>
                     </div>
@@ -755,8 +755,8 @@
             let offsetY = 0; // -1 to 1
             let zoomFactor = 1; // 1 to 2.2
 
-            // Adjusted borderless photo box for clean gap above Name & complete DP framing
-            const photoBox = { x: 315, y: 292, w: 450, h: 356 };
+            // Compact borderless photo box so all text, pill & footer fit completely for DP
+            const photoBox = { x: 335, y: 276, w: 410, h: 318 };
 
             const ijtImg = new Image();
             ijtImg.src = "./ijt-logo.png";
@@ -848,6 +848,14 @@
                 if (!ctx || !canvas) return;
                 const w = canvas.width;
                 const h = canvas.height;
+                const cardRadius = 72;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Clip entire card inside a smooth rounded frame
+                ctx.save();
+                drawRoundedRect(ctx, 14, 14, w - 28, h - 28, cardRadius);
+                ctx.clip();
 
                 // Clean Emerald & Mint-Green Gradient Theme
                 const bgGrad = ctx.createLinearGradient(0, 0, w, h);
@@ -869,14 +877,15 @@
                 ctx.fillStyle = bottomRightGlow;
                 ctx.fillRect(0, 0, w, h);
 
-                // Top Left: Jamiat Logo in top-left corner
-                const topLeftLogoBox = { x: 34, y: 28, w: 142, h: 102 };
+                // Equal vertical alignment and equal height for both top logos
+                const logoY = 38;
+                const logoH = 104;
+                const topLeftLogoBox = { x: 48, y: logoY, w: 148, h: logoH };
                 if (ijtImg.complete && ijtImg.naturalWidth > 0) {
                     drawContainedLogo(ijtImg, topLeftLogoBox.x, topLeftLogoBox.y, topLeftLogoBox.w, topLeftLogoBox.h, 2);
                 }
 
-                // Top Right: Al-Furqan 6.0 Urdu Logo aligned evenly with Jamiat logo
-                const topRightLogoBox = { x: w - 252, y: 26, w: 218, h: 106 };
+                const topRightLogoBox = { x: w - 48 - 220, y: logoY, w: 220, h: logoH };
                 if (furqanImg.complete && furqanImg.naturalWidth > 0) {
                     drawContainedLogo(furqanImg, topRightLogoBox.x, topRightLogoBox.y, topRightLogoBox.w, topRightLogoBox.h, 2);
                 }
@@ -885,12 +894,12 @@
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 32px 'Amiri', serif";
                 ctx.textAlign = "center";
-                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 180);
+                ctx.fillText("وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ", w / 2, 174);
 
                 // Smaller, delicate Urdu translation below Arabic ayat
                 ctx.fillStyle = "#a7f3d0";
                 ctx.font = "500 16.5px 'Noto Nastaliq Urdu', 'Amiri', serif";
-                ctx.fillText("اور اُس شخص کی بات سے اچھی بات اور کس کی ہو گی جس نے اللہ کی طرف بُلایا اور نیک عمل کیا اور کہا کہ میں مسلمان ہوں۔", w / 2, 236);
+                ctx.fillText("اور اُس شخص کی بات سے اچھی بات اور کس کی ہو گی جس نے اللہ کی طرف بُلایا اور نیک عمل کیا اور کہا کہ میں مسلمان ہوں۔", w / 2, 226);
 
                 // Borderless photo rendering with user-adjustable pan & zoom
                 const hasPhoto = Boolean(uploadedImg);
@@ -911,10 +920,10 @@
                     ctx.restore();
                 }
 
-                // Name and organizer block with comfortable breathing room below photo
+                // Name and organizer block with clear gap below photo
                 const guestName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Name";
-                const nameY = hasPhoto ? 726 : 515;
-                let nameFontSize = 58;
+                const nameY = hasPhoto ? 664 : 505;
+                let nameFontSize = 56;
                 ctx.font = `800 ${nameFontSize}px 'Plus Jakarta Sans', sans-serif`;
                 while (ctx.measureText(guestName).width > (w - 160) && nameFontSize > 34) {
                     nameFontSize -= 2;
@@ -925,28 +934,29 @@
 
                 ctx.fillStyle = "#6ee7b7";
                 ctx.font = "800 24px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 48);
+                ctx.fillText("JOINING THE TARBIYAT GAH", w / 2, nameY + 46);
 
                 ctx.fillStyle = "#d1fae5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT TALBA WAH-TAXILA", w / 2, nameY + 92);
+                ctx.fillText("ORGANIZED BY ISLAMI JAMIAT TALBA WAH-TAXILA", w / 2, nameY + 88);
 
-                // Balanced pill & footer spacing for complete WhatsApp DP view
-                const pillY = hasPhoto ? 912 : 704;
-                const pillGrad = ctx.createLinearGradient(110, pillY, w - 110, pillY + 74);
+                // Event Pill positioned so the entire card stays inside DP view
+                const pillY = hasPhoto ? 844 : 688;
+                const pillGrad = ctx.createLinearGradient(110, pillY, w - 110, pillY + 72);
                 pillGrad.addColorStop(0, "#10b981");
                 pillGrad.addColorStop(0.5, "#6ee7b7");
                 pillGrad.addColorStop(1, "#059669");
                 ctx.fillStyle = pillGrad;
-                drawRoundedRect(ctx, 110, pillY, w - 220, 74, 37);
+                drawRoundedRect(ctx, 110, pillY, w - 220, 72, 36);
                 ctx.fill();
 
                 ctx.fillStyle = "#02221a";
                 ctx.font = "900 25px 'Plus Jakarta Sans', sans-serif";
-                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, pillY + 46);
+                ctx.fillText(`11–13 DEC 2026  •  ${CONFIG.venueName.toUpperCase()}`, w / 2, pillY + 45);
 
-                const line1Y = pillY + 122;
-                const line2Y = pillY + 162;
+                // Footer Program Highlights
+                const line1Y = pillY + 118;
+                const line2Y = pillY + 158;
                 ctx.fillStyle = "#ecfdf5";
                 ctx.font = "700 23px 'Plus Jakarta Sans', sans-serif";
                 ctx.fillText("Dars-e-Quran • Study Circles • Debate Competitions • Nasheed Night", w / 2, line1Y);
@@ -954,6 +964,14 @@
                 ctx.fillStyle = "#a7f3d0";
                 ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
                 ctx.fillText("Bonfire & Much More Activities | Islami Jamiat Talba Wah-Taxila", w / 2, line2Y);
+
+                // Subtle rounded outer stroke for crisp aesthetic edge
+                ctx.strokeStyle = "rgba(167, 243, 208, 0.35)";
+                ctx.lineWidth = 4;
+                drawRoundedRect(ctx, 16, 16, w - 32, h - 32, cardRadius);
+                ctx.stroke();
+
+                ctx.restore();
             }
 
             // Drag photo directly on canvas
