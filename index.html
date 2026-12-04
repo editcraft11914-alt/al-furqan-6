@@ -877,15 +877,14 @@
                 ctx.fillStyle = bottomRightGlow;
                 ctx.fillRect(0, 0, w, h);
 
-                // Equal vertical alignment and equal height for both top logos
-                const logoY = 38;
-                const logoH = 104;
-                const topLeftLogoBox = { x: 48, y: logoY, w: 148, h: logoH };
+                // Top Left: Jamiat Logo in top-left corner
+                const topLeftLogoBox = { x: 46, y: 36, w: 142, h: 102 };
                 if (ijtImg.complete && ijtImg.naturalWidth > 0) {
                     drawContainedLogo(ijtImg, topLeftLogoBox.x, topLeftLogoBox.y, topLeftLogoBox.w, topLeftLogoBox.h, 2);
                 }
 
-                const topRightLogoBox = { x: w - 48 - 220, y: logoY, w: 220, h: logoH };
+                // Top Right: Al-Furqan 6.0 Urdu Logo aligned evenly with Jamiat logo
+                const topRightLogoBox = { x: w - 264, y: 34, w: 218, h: 106 };
                 if (furqanImg.complete && furqanImg.naturalWidth > 0) {
                     drawContainedLogo(furqanImg, topRightLogoBox.x, topRightLogoBox.y, topRightLogoBox.w, topRightLogoBox.h, 2);
                 }
